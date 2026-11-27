@@ -245,8 +245,8 @@ not a proof.
 
 | Cell | Candidate | Smuggle check | Collapse check | Verdict |
 |---|---|---|---|---|
-| C ⊕ Au | **Attributability** | does not require content correctness — the focus is the *source* of an effected change, not whether its result is correct or complete | does not collapse into Non-repudiation; it is a proper subset (no Integrity link) | **Fits** with a definitional caveat |
-| I ⊕ C | **Stewardship** | Control is load-bearing — performing a change requires agency, unlike passive "withstand degradation" | does not collapse into Integrity; it is the active, agentive counterpart | **Fits** |
+| C ⊕ Au | **Attributability** | does not require content correctness — the focus is the *source* of an effected change, not whether its result is correct or complete | does not collapse into Non-repudiation; it is a proper subset (no Integrity link) | **PASS\*** (survives with a definitional caveat) |
+| I ⊕ C | **Stewardship** | Control is load-bearing — performing a change requires agency, unlike passive "withstand degradation" | does not collapse into Integrity; it is the active, agentive counterpart | **PASS** |
 
 The distinction from each failed predecessor turns on one point:
 

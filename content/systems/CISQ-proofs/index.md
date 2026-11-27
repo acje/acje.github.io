@@ -1,6 +1,6 @@
 ---
 title: "CISQ proofs: validating the security qualities"
-description: "A proof atlas for the fifteenth term Composing Information Security Qualities (CISQ) model, applying five proof methods and mapping weak and strong logical equivalents."
+description: "A proof atlas for the fifteen-term Composing Information Security Qualities (CISQ) model, applying five proof methods and mapping alternative synonyms for each composition slot."
 aliases:
   - "/CISQ-proofs/"
 date: 2026-11-27
@@ -13,9 +13,9 @@ weight: 100
 
 This page is a **proof atlas** for the *Composing Information Security Qualities* (CISQ) model
 described in the companion [CISQ maturity levels](/systems/cisq-maturity/) post. It applies five
-proof methods to all **fifteen** composed qualities and records, for each, its **weak and strong
-logical equivalents** — the terms it is nearly the same as, and the terms it is genuinely
-different from.
+proof methods to all **fifteen** composed qualities, and for each composition slot it records the
+**alternative single-word terms** that could occupy it — the near-synonyms that fit the slot, and
+the near-misses that drift toward a neighbouring one.
 
 Two things are true at once here and worth stating up front:
 
@@ -64,8 +64,8 @@ hold without the other, not whether their subsets are disjoint.
 | 6 | Confidentiality | A ⊕ C ⊕ Au | Information disclosure | AT-RISK |
 | 7 | Non-repudiation | I ⊕ C ⊕ Au | Repudiation | PASS |
 | 8 | Authorization | A ⊕ C | Broken access control | AT-RISK |
-| 9 | Stewardship | I ⊕ C | Corrupting change | FIT |
-| 10 | Attributability | C ⊕ Au | Misattribution | FIT\* |
+| 9 | Stewardship | I ⊕ C | Corrupting change | PASS |
+| 10 | Attributability | C ⊕ Au | Misattribution | PASS\* |
 | 11 | Certifiability | A ⊕ I ⊕ Au | Invalid attestation | PASS |
 | 12 | Assurance | A ⊕ Au | Unverified behavior | AT-RISK |
 | 13 | Traceability | I ⊕ Au | Obfuscation | AT-RISK |
@@ -74,8 +74,10 @@ hold without the other, not whether their subsets are disjoint.
 
 > The two terms in **bold** — **Stewardship** and **Attributability** — are the relabeled cells.
 > The audit found their predecessors (Durability and Credibility) were the two cells that did not
-> survive as distinct under the current definitions. See §7. Their verdicts come from a
-> fit-verification aimed specifically at the defects that removed the old labels.
+> survive as distinct under the current definitions (see *The two relabeled cells*). Their verdicts
+> come from a fit-verification aimed at the defects that removed the old labels, expressed on the
+> model's unified scale: Stewardship loads its primaries cleanly (**PASS**), and Attributability
+> does so with the source-binding caveat (**PASS\***).
 
 ---
 
@@ -209,7 +211,7 @@ Power to grant access to information and behavior.
 
 ### 9. Stewardship — I ⊕ C
 Ability to change information and behavior while preserving specified correctness and completeness
-invariants. *(Relabeled from Durability; see §7.)*
+invariants. *(Relabeled from Durability; see *The two relabeled cells*.)*
 - **M1** — A corrupting *change* (an effective change violating an invariant). Its shared mode with
   Tampering (I) is expected — Stewardship ⊇ I — but a shared mode is not equivalence. **Distinct.**
 - **M2** — Without C a correct configuration may remain unchanged (no active change); without I
@@ -221,12 +223,12 @@ invariants. *(Relabeled from Durability; see §7.)*
   Control turns generic agency into correctness-scoped agency. **Clean**. **M5** — A transactional,
   versioned change path that enforces invariants on every update realises it, without source
   binding (Au) or timeliness (A).
-- **Verdict: FIT** (loads exactly {I, C}; C is the active agency that the passive "withstand
+- **Verdict: PASS** (loads exactly {I, C}; C is the active agency that the passive "withstand
   degradation" label failed to carry).
 
 ### 10. Attributability — C ⊕ Au
 Ability to effect a change through an action tied to its actual source. *(Relabeled from
-Credibility; see §7.)*
+Credibility; see *The two relabeled cells*.)*
 - **M1** — Misattribution: an effective action is tied to the wrong source, even though the
   resulting configuration is valid. **Distinct** (from misinforming, from repudiation, from
   tampering).
@@ -240,7 +242,7 @@ Credibility; see §7.)*
   source into one that *effects* a change. Contrast with Non-repudiation (I⊕C⊕Au) shows it is
   weaker — no content-correctness requirement. **Clean**. **M5** — An authenticated change path
   bound to a verified acting principal, without enforcing every configuration invariant, realises it.
-- **Verdict: FIT\*** (loads exactly {C, Au}; the source-binding reading must be fixed — the caveat
+- **Verdict: PASS\*** (loads exactly {C, Au}; the source-binding reading must be fixed — the caveat
   the audit flagged for the old "Credibility").
 
 ### 11. Certifiability — A ⊕ I ⊕ Au
@@ -300,62 +302,59 @@ Trustworthy information and behavior. The full-set composition; the strongest co
 
 ---
 
-## Weak and strong logical equivalents
+## Alternative terms for each slot
 
-Two relations matter. **Strong (co-extensive)** means two terms denote the *same* capability —
-each implies the other. **Weak** means either they are *adjacent* (their compositions differ by
-exactly one primary) or one is *strictly stronger/weaker* (a strict superset/subset, so one
-entails the other). The composition order in the table is the post's order; the set relations are
-order-independent.
+The composition is the test for whether an alternative single word really occupies the same slot:
+the candidate must load **exactly** that slot's primaries — neither requiring an excluded primary
+nor dropping a listed one. On that basis:
 
-> **Strong equivalence requires two distinct cells to denote one capability.** Because each of the
-> 15 cells is a distinct subset of the four primaries, **no two *published* terms in the current
-> model are co-extensive.** The two candidates the audit found (see §7) were *definitional* —
-> Credibility and Durability — and the relabel was made precisely to remove them. So the strong
-> column is empty for every term under the current labels; it is the *lattice* that guarantees
-> distinctness, not the *capability semantics*, and the latter is not proven.
+- **Strong synonym** — a word denoting the same capability that could replace the current term
+  without changing the composition. A plausible drop-in.
+- **Weak synonym** — a word that is close but does not quite fit: it needs a definitional caveat,
+  or it drifts toward a neighbouring composition.
 
-| Quality | Composition | Strong equivalent | Weak — adjacent (±1) | Weak — strictly stronger (entails it) |
-|---|---|---|---|---|
-| Availability | A | — | Usefulness, Authorization, Assurance | Utility, Confidentiality, Certifiability, Authorization, Assurance, Usefulness, Reliability |
-| Integrity | I | — | Usefulness, Stewardship, Traceability | Utility, Non-repudiation, Certifiability, Stewardship, Traceability, Usefulness, Reliability |
-| Control | C | — | Authorization, Stewardship, Attributability | Utility, Confidentiality, Non-repudiation, Authorization, Stewardship, Attributability, Reliability |
-| Authenticity | Au | — | Assurance, Attributability, Traceability | Confidentiality, Non-repudiation, Certifiability, Assurance, Attributability, Traceability, Reliability |
-| Utility | A ⊕ I ⊕ C | — | Stewardship, Authorization, Usefulness | Reliability |
-| Confidentiality | A ⊕ C ⊕ Au | — | Attributability, Assurance, Authorization | Reliability |
-| Non-repudiation | I ⊕ C ⊕ Au | — | Attributability, Stewardship, Traceability | Reliability |
-| Authorization | A ⊕ C | — | Availability, Control, Confidentiality, Utility | Utility, Confidentiality, Reliability |
-| Stewardship | I ⊕ C | — | Integrity, Control, Utility, Non-repudiation | Utility, Non-repudiation, Reliability |
-| Attributability | C ⊕ Au | — | Control, Authenticity, Confidentiality, Non-repudiation | Confidentiality, Non-repudiation, Reliability |
-| Certifiability | A ⊕ I ⊕ Au | — | Usefulness, Assurance, Traceability | Reliability |
-| Assurance | A ⊕ Au | — | Availability, Authenticity, Certifiability, Confidentiality | Certifiability, Confidentiality, Reliability |
-| Traceability | I ⊕ Au | — | Integrity, Authenticity, Certifiability, Non-repudiation | Certifiability, Non-repudiation, Reliability |
-| Usefulness | A ⊕ I | — | Availability, Integrity, Utility, Certifiability | Utility, Certifiability, Reliability |
-| Reliability | A ⊕ I ⊕ C ⊕ Au | — | Utility, Confidentiality, Non-repudiation, Certifiability | — (top of lattice) |
+None of these appear in the published taxonomy; they are candidate vocabulary. The list is not
+exhaustive, and the strong/weak split is a judgement call on the same evidence — a counterexample
+does not settle it.
 
-### Reading the table
+| Slot | Current term | Strong synonyms (occupy this slot) | Weak synonyms (need a caveat / drift) |
+|---|---|---|---|
+| A | Availability | Reachability, Accessibility, Timeliness | Continuity (resilience), Responsiveness (perf.), Capacity (sub-aspect) |
+| I | Integrity | Fidelity, Soundness, Wholeness | Correctness (no completeness), Completeness (no correctness), Validity |
+| C | Control | Agency, Command | Authority (→Authorization), Ownership (needs Au), Dominion, Influence |
+| Au | Authenticity | Genuineness, Origin, Source-authenticity | Provenance (→Traceability), Attribution (needs C), Identity (narrow) |
+| A ⊕ I ⊕ C | Utility | Maintainability, Evolvability, Operability, Sustainability | Upkeep, Modifiability (no A), Usefulness (adjacent) |
+| A ⊕ C ⊕ Au | Confidentiality | Secrecy, Non-disclosure, Restricted-access | Privacy (broader; a non-goal), Authorization (adjacent), Anonymity |
+| I ⊕ C ⊕ Au | Non-repudiation | Undeniability, Irrefutability, Proof-of-origin | Accountability (responsibility), Certifiability (adjacent), Attributability (adjacent, weaker) |
+| A ⊕ C | Authorization | Access-control, Permissioning, Entitlement, Credentialing | Control (weaker), Confidentiality (adjacent), Permission (a single grant), Delegation |
+| I ⊕ C | Stewardship | Custodianship, Preserving-change, Invariant-preservation | Durability (passive; removed), Recoverability (fault + restore), Modifiability (no integrity), Integrity (weaker) |
+| C ⊕ Au | Attributability | Effect-attribution, Action-attribution, Agent-attribution | Attribution (passive), Accountability (removed), Ownership (removed), Credibility (old), Non-repudiation (adjacent) |
+| A ⊕ I ⊕ Au | Certifiability | Verifiability, Attestability, Provability | Assurance (adjacent), Validity (the object, not the proof), Confirmation |
+| A ⊕ Au | Assurance | Confirmation, Corroboration, Evidence-of-behavior | Attestation (→Certifiability), Verification (→Integrity), Validation (→Integrity) |
+| I ⊕ Au | Traceability | Provenance, Lineage, Origin-history | Auditability (needs C), Attributability (adjacent), Authenticity (weaker), Logging (a control) |
+| A ⊕ I | Usefulness | Interoperability, Format-compatibility, Representational-compatibility | Usability (human-factors), Utility (adjacent), Robustness (system-level) |
+| A ⊕ I ⊕ C ⊕ Au | Reliability | Trustworthiness, Dependability | Availability (weaker), Resilience (system-level), Robustness (system-level) |
 
-- **Adjacent (weak, ±1):** the closest lattice neighbours — they share all but one primary. These
-  are the terms most easily conflated with the one in question, and the audit's M4 contrasts are
-  run against them. **Example:** Authorization and Confidentiality differ only by Au; Stewardship
-  and Attributability share only C (they differ by I vs Au).
-- **Strictly stronger (entails it):** a strict superset, so when that term holds, this one also
-  holds. **Reliability is the top of the lattice** and entails every other quality; the four
-  primaries are the bottom and are entailed by everything above them. **Example:** Non-repudiation
-  (I⊕C⊕Au) is strictly stronger than Attributability (C⊕Au) — it adds Integrity, so it entails
-  Attributability but not conversely.
-- **Strictly weaker (entailed by it):** the mirror image — strict subsets. A cell implies all the
-  terms whose composition is a subset of its own.
-- **Strong equivalent:** empty for all published terms. The only co-extensive candidates the audit
-  found were the two relabeled cells under their *old* definitions, resolved in §7.
+### Two slots with a heavy candidate history
 
-### The one shared-link pair worth isolating
+The **C ⊕ Au** and **I ⊕ C** cells carry the most candidate vocabulary because their published
+terms were the two the audit found not-yet-distinct. Several alternatives were considered and set
+aside because they do not load the cell's primaries exactly:
 
-**Stewardship (I⊕C) and Attributability (C⊕Au) share only Control.** They differ by I vs Au. The
-audit's walkthrough separates them cleanly: an update that takes effect but misses a required
-setting exhibits **Attributability without Stewardship**; an update that preserves every invariant
-but is credited to the wrong source exhibits **Stewardship without Attributability**. This is why
-they are legitimately two distinct cells and not two names for one capability.
+- **C ⊕ Au (Attributability):** *Attribution* alone can be a passive observation — it lacks the
+  required effective action (C). *Accountability* requires responsibility and later proof, which
+  needs intact evidence (I). *Ownership* fails because an authenticated delegate can have effective
+  control without owning the resource. *Credibility* is the old label, removed for requiring
+  Integrity to "verify".
+- **I ⊕ C (Stewardship):** *Durability* is the passive predecessor, removed because redundancy does
+  the work with no agency (C inert). *Recoverability* needs a specified fault and a restoration
+  criterion, and Integrity already covers recovery. *Modifiability* does not require preserving the
+  invariants.
+
+The two slots are also cleanly distinct from each other even though they share only Control: an
+update that takes effect but misses a required setting exhibits **Attributability without
+Stewardship**, and an update that preserves every invariant but is credited to the wrong source
+exhibits **Stewardship without Attributability**.
 
 ---
 
@@ -398,10 +397,10 @@ link necessary — that supports the relabel, not a proof of full pairwise disti
 - **Supported (qualitative):** all 15 compositions carry an M1–M5 argument; most are robust, and
   six carry a definitional caveat (**AT-RISK**) that tightening a definition could remove.
 - **Not proven:** that the 15 cells correspond to **15 distinct capabilities**. The cells
-  **Stewardship** and **Attributability** now load their primaries cleanly (the fit-verification
-  finds them **FIT** / **FIT\***), but full pairwise distinctness of *all* terms from *all* others
-  is a stronger claim than the audit establishes. The count remains **15 combinations;
-  distinct-capability count not formally proven.**
+  **Stewardship** and **Attributability** now load their primaries cleanly (they score **PASS** /
+  **PASS\***), but full pairwise distinctness of *all* terms from *all* others is a stronger claim
+  than the audit establishes. The count remains **15 combinations; distinct-capability count not
+  formally proven.**
 
 The honest headline: the model is a sound *lattice* of 15 cells, and its vocabulary has been
 tightened at the two cells that could have been aliases — but "15 non-overlapping qualities" is a

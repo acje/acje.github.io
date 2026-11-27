@@ -11,7 +11,7 @@ weight: 100
 
 ## Validity, not acceptance
 
-This page is a **proof atlas** for the *Composing Information Security Qualities* (CISQ) model
+This page is a **proof atlas** for the *Composing Information Security Qualities* (CISQ) model[^cisq]
 described in the companion [CISQ maturity levels](/systems/cisq-maturity/) post. It applies five
 proof methods to all **fifteen** composed qualities, and for each composition slot it records the
 **alternative single-word terms** that could occupy it — the near-synonyms that fit the slot, and
@@ -309,31 +309,52 @@ the candidate must load **exactly** that slot's primaries — neither requiring 
 nor dropping a listed one. On that basis:
 
 - **Strong synonym** — a word denoting the same capability that could replace the current term
-  without changing the composition. A plausible drop-in.
+  without changing the composition. A plausible drop-in. Where a synonym is canonical, its source
+  is named in parentheses.
 - **Weak synonym** — a word that is close but does not quite fit: it needs a definitional caveat,
   or it drifts toward a neighbouring composition.
 
-None of these appear in the published taxonomy; they are candidate vocabulary. The list is not
-exhaustive, and the strong/weak split is a judgement call on the same evidence — a counterexample
-does not settle it.
+None of these appear in the published taxonomy; they are candidate vocabulary. Several are grounded
+in the canonical security and dependability taxonomies rather than being ad-hoc coinages — the
+[Parkerian Hexad](https://en.wikipedia.org/wiki/Parkerian_hexad), Avižienis et al., and the
+ISO/IEC 25010 quality model — with sources listed under [Sources](#sources). The list is
+not exhaustive, and the strong/weak split is a judgement call on the same evidence — a
+counterexample does not settle it.
 
 | Slot | Current term | Strong synonyms (occupy this slot) | Weak synonyms (need a caveat / drift) |
 |---|---|---|---|
-| A | Availability | Reachability, Accessibility, Timeliness | Continuity (resilience), Responsiveness (perf.), Capacity (sub-aspect) |
-| I | Integrity | Fidelity, Soundness, Wholeness | Correctness (no completeness), Completeness (no correctness), Validity |
-| C | Control | Agency, Command | Authority (→Authorization), Ownership (needs Au), Dominion, Influence |
-| Au | Authenticity | Genuineness, Origin, Source-authenticity | Provenance (→Traceability), Attribution (needs C), Identity (narrow) |
-| A ⊕ I ⊕ C | Utility | Maintainability, Evolvability, Operability, Sustainability | Upkeep, Modifiability (no A), Usefulness (adjacent) |
-| A ⊕ C ⊕ Au | Confidentiality | Secrecy, Non-disclosure, Restricted-access | Privacy (broader; a non-goal), Authorization (adjacent), Anonymity |
-| I ⊕ C ⊕ Au | Non-repudiation | Undeniability, Irrefutability, Proof-of-origin | Accountability (responsibility), Certifiability (adjacent), Attributability (adjacent, weaker) |
-| A ⊕ C | Authorization | Access-control, Permissioning, Entitlement, Credentialing | Control (weaker), Confidentiality (adjacent), Permission (a single grant), Delegation |
-| I ⊕ C | Stewardship | Custodianship, Preserving-change, Invariant-preservation | Durability (passive; removed), Recoverability (fault + restore), Modifiability (no integrity), Integrity (weaker) |
-| C ⊕ Au | Attributability | Effect-attribution, Action-attribution, Agent-attribution | Attribution (passive), Accountability (removed), Ownership (removed), Credibility (old), Non-repudiation (adjacent) |
+| A | Availability | **Readiness** (Avižienis: "readiness for correct service"), Reachability, Accessibility, Timeliness | Continuity (→Reliability), Responsiveness (perf.), Capacity (sub-aspect) |
+| I | Integrity | **Soundness**, **Wholeness** (Parker), Fidelity, **Absence of improper alteration** (Avižienis) | Correctness (no completeness), Completeness (no correctness), Validity (→content) |
+| C | Control | **Possession** (Parker, "Possession or Control"), **Agency**, Command | Authority (→Authorization), Dominion, Custody (held for another; Parker contrasts it with possession) |
+| Au | Authenticity | **Genuineness** (Parker), Origin, Source-authenticity | Provenance (→Traceability), Attribution (needs C), Validity (→I), Identity (narrow) |
+| A ⊕ I ⊕ C | Utility | **Maintainability** (Avižienis; ISO 25010), Evolvability, Operability, **Modifiability** (ISO 25010) | Sustainability, Upkeep — and *not* Parker's "Utility" (see the cross-taxonomy caveats) |
+| A ⊕ C ⊕ Au | Confidentiality | **Non-disclosure** (Avižienis: "absence of unauthorized disclosure"), **Secrecy**, Restricted-access | Privacy (broader; a non-goal), Authorization (adjacent), Anonymity |
+| I ⊕ C ⊕ Au | Non-repudiation | **Non-repudiation** (ISO 25010), Proof-of-origin | Accountability (ISO 25010: traced to *who* — distinct; needs I), Repudiability (STRIDE's original term), Credibility (old), Attributability (adjacent) |
+| A ⊕ C | Authorization | Access-control, Permissioning, Entitlement, Credentialing | Control (weaker), Confidentiality (adjacent), Permission (a single grant), Delegation — Saltzer & Schroeder's *separation of privilege* principle informs the controls |
+| I ⊕ C | Stewardship | Custodianship, Preserving-change, Invariant-preservation | Durability (old, removed), Recoverability (ISO 25010 Reliability sub-char.; needs a fault + restore), Modifiability (ISO 25010 Maintainability sub-char.; no integrity), Integrity (weaker) |
+| C ⊕ Au | Attributability | Effect-attribution, Action-attribution, Agent-attribution | **Accountability** (ISO 25010 — "traced to who did them"; responsibility + proof needs I), Attribution (passive), Ownership (rejected), Credibility (old), Non-repudiation (adjacent) |
 | A ⊕ I ⊕ Au | Certifiability | Verifiability, Attestability, Provability | Assurance (adjacent), Validity (the object, not the proof), Confirmation |
 | A ⊕ Au | Assurance | Confirmation, Corroboration, Evidence-of-behavior | Attestation (→Certifiability), Verification (→Integrity), Validation (→Integrity) |
 | I ⊕ Au | Traceability | Provenance, Lineage, Origin-history | Auditability (needs C), Attributability (adjacent), Authenticity (weaker), Logging (a control) |
-| A ⊕ I | Usefulness | Interoperability, Format-compatibility, Representational-compatibility | Usability (human-factors), Utility (adjacent), Robustness (system-level) |
-| A ⊕ I ⊕ C ⊕ Au | Reliability | Trustworthiness, Dependability | Availability (weaker), Resilience (system-level), Robustness (system-level) |
+| A ⊕ I | Usefulness | Interoperability, Format-compatibility, Representational-compatibility | **Utility** (Parker — atomic; see caveat), Usability (human-factors), Robustness (system-level) |
+| A ⊕ I ⊕ C ⊕ Au | Reliability | **Dependability** (Avižienis: "ability to deliver service that can justifiably be trusted"), **Trustworthiness**, **Reliability** (Avižienis: "continuity of correct service") | Continuity (→Availability), Availability (weaker), Resilience (system-level), Robustness (system-level) |
+
+### Cross-taxonomy caveats
+
+Two words collide with their use in the canonical taxonomies — the vocabulary matches, but the
+compositions do not:
+
+- **Parker's "Utility".** Parker treats Utility as a **single, atomic, independent state** — "useful,
+  fitness for some purpose" — and explicitly separates *usable* from *useful*. It is therefore a
+  better stand-in for CISQ's **Usefulness** (A⊕I, work with the format) than for CISQ's **Utility**
+  (A⊕I⊕C, maintain/operate/evolve). CISQ uses "Utility" for a composition the Parkerian Hexad does
+  not have, so Parker's "Utility" is listed as a *weak* synonym for Usefulness above.
+- **Avižienis' "Security", "Confidentiality", "Reliability".** In Avižienis et al., *security* is a
+  composite of **confidentiality, integrity and availability** (availability for authorized action
+  only), and *confidentiality* is a single attribute ("absence of unauthorized disclosure"). CISQ
+  instead models Confidentiality as **A⊕C⊕Au** (a disclosure boundary) and has no "Security" cell.
+  Avižienis' *Reliability* is "continuity of correct service" — a continuity property — whereas
+  CISQ's Reliability is the full-set trustworthiness composition. Same words, different structure.
 
 ### Two slots with a heavy candidate history
 
@@ -342,14 +363,16 @@ terms were the two the audit found not-yet-distinct. Several alternatives were c
 aside because they do not load the cell's primaries exactly:
 
 - **C ⊕ Au (Attributability):** *Attribution* alone can be a passive observation — it lacks the
-  required effective action (C). *Accountability* requires responsibility and later proof, which
-  needs intact evidence (I). *Ownership* fails because an authenticated delegate can have effective
-  control without owning the resource. *Credibility* is the old label, removed for requiring
-  Integrity to "verify".
+  required effective action (C). *Accountability* is a canonical ISO 25010 Security
+  sub-characteristic ("actions can be traced to who did them"), but responsibility plus later proof
+  requires intact evidence (I), so it overshoots the slot. *Ownership* fails because an
+  authenticated delegate can have effective control without owning the resource. *Credibility* is
+  the old label, removed for requiring Integrity to "verify".
 - **I ⊕ C (Stewardship):** *Durability* is the passive predecessor, removed because redundancy does
-  the work with no agency (C inert). *Recoverability* needs a specified fault and a restoration
-  criterion, and Integrity already covers recovery. *Modifiability* does not require preserving the
-  invariants.
+  the work with no agency (C inert). *Recoverability* is an ISO 25010 Reliability sub-characteristic
+  but needs a specified fault and a restoration criterion, and Integrity already covers recovery.
+  *Modifiability* is an ISO 25010 Maintainability sub-characteristic and does not require preserving
+  the invariants.
 
 The two slots are also cleanly distinct from each other even though they share only Control: an
 update that takes effect but misses a required setting exhibits **Attributability without
@@ -420,3 +443,38 @@ claim, not yet a theorem.
   repository also retains a root-level amendment (`CISQ-maturity-amendment.md`, outside the
   published site) that documents the same methods, matrix and candidate checks.
 - The subset count follows from `2⁴ − 1 = 15`, excluding the empty set.
+
+[^cisq]: **CISQ** in this article means *Composing Information Security Qualities*. It is distinct
+    from the **Consortium for Information & Software Quality**, also abbreviated **CISQ**, the
+    not-for-profit standards group that authored ISO/IEC 5055.
+
+---
+
+## Sources
+
+The alternative-term candidates above are grounded in the canonical security and dependability
+taxonomies rather than ad-hoc coinages.
+
+- **Parker, D. B.** *Fighting Computer Crime: A New Framework for Protecting Information.* John
+  Wiley & Sons, 1998. — the source of the Parkerian Hexad ("Possession or Control", Utility,
+  Authenticity). The 1998 book is print-only; Parker restates the identical six-state model in
+  "Our Excessively Simplistic Information Security Model and How to Fix It," *ISSA Journal*,
+  July 2010, pp. 12–18.
+- **Avižienis, A., Laprie, J.-C., Randell, B., & Landwehr, C.** "Basic Concepts and Taxonomy of
+  Dependable and Secure Computing." *IEEE Transactions on Dependable and Secure Computing* 1(1),
+  pp. 11–33, 2004. — Availability ("readiness for correct service"), Reliability ("continuity of
+  correct service"), Integrity ("absence of improper system alterations"), Confidentiality ("absence
+  of unauthorized disclosure"), Maintainability ("ability to undergo modifications and repairs"),
+  and the fault → error → failure model.
+- **ISO/IEC 25010** (SQuaRE). — product quality characteristics and sub-characteristics: Reliability
+  (maturity, fault tolerance, recoverability, availability), Maintainability (modularity,
+  reusability, analyzability, modifiability, testability), and Security (confidentiality, integrity,
+  non-repudiation, accountability, authenticity).
+- **Saltzer, J. H., & Schroeder, M. D.** "The Protection of Information in Computer Systems."
+  *Proceedings of the IEEE* 63(9), pp. 1278–1308, 1975. — three categories of security violations
+  (unauthorized release, modification, denial of use) and the design principles *least privilege*,
+  *separation of privilege*, *fail-safe defaults*, and *complete mediation*.
+- **Kohnfelder, L., & Garg, P.** "The Threats to Our Products." Microsoft, April 1999. — the STRIDE
+  categories (the memo's original spelling uses "repudiability" for the third).
+- If ⊕ and system behavior are later formalised with state transitions or actors, the relevant
+  foundations are **Goguen & Meseguer** (1982), **McLean** (1994), and **Hewitt et al.** (1973).
